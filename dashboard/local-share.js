@@ -24,7 +24,7 @@
     const [years, comparisons, logos] = await Promise.all([
       load('manufacturer-rankings.json'), load('manufacturer-growth.json?v=2'), load('manufacturer-logos/mapping.json')
     ]);
-    setupSelect(byId('shareYear'), years, year => year, year => {
+    if (byId('shareYear')) setupSelect(byId('shareYear'), years, year => year, year => {
       const {total, months, bars} = years[year];
       const period = months === 12 ? year : 'January–October ' + year;
       byId('sharePeriod').textContent = period;
@@ -115,7 +115,8 @@
       }
     });
   } catch {
-    byId('shareTotal').textContent = 'Unable to load market share data. Reload to try again.';
+    if (byId('shareTotal')) byId('shareTotal').textContent = 'Unable to load market share data. Reload to try again.';
     byId('gainingBenchmark').textContent = 'The source workbook is available below.';
   }
 })();
+
