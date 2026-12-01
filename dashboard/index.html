@@ -11,6 +11,47 @@
 <section id="manufacturers" aria-labelledby="manufacturerTitle">
   <h2 class="market-section-heading" id="manufacturerTitle">New vehicle sales by manufacturer</h2>
   <div class="chart-card manufacturer-card">
+    <div class="manufacturer-controls"><div><h3>Monthly sales · Top five manufacturers</h3><p class="sub">Domestic units and change from the same month last year</p></div><label>Month<select id="manufacturerMonth" disabled></select></label></div>
+    <ol id="monthlyRanks" aria-live="polite" style="padding-inline-start:2rem"></ol>
+    <p class="source">Sources · <a href="assets/manufacturer-sales.xlsx">Historical manufacturer reports</a> · <a href="https://topauto.co.za/news/169848/best-selling-car-brands-in-south-africa-62/">November 2026 rankings</a></p>
+  </div>
+  <script>
+  (async function () {
+    const selector = document.getElementById('manufacturerMonth');
+    const ranks = document.getElementById('monthlyRanks');
+    try {
+      const response = await fetch('assets/monthly-top-five.json');
+      if (!response.ok) throw new Error('Monthly data unavailable');
+      const months = await response.json();
+      for (const key of Object.keys(months).sort().reverse()) {
+        const label = new Date(key + '-15T12:00:00Z').toLocaleDateString('en-ZA', {month:'long', year:'numeric'});
+        selector.add(new Option(label, key));
+      }
+      function drawMonthlyRanks() {
+        const rows = months[selector.value];
+        ranks.replaceChildren();
+        for (const [name, units, previous] of rows) {
+          const item = document.createElement('li');
+          const rate = previous > 0 ? (units / previous - 1) * 100 : null;
+          const growth = rate === null ? 'No comparable figure' : (rate > 0 ? '+' : '') + rate.toFixed(1) + '% YoY';
+          item.style.marginBlock = '1rem';
+          item.textContent = name + ' · ' + units.toLocaleString('en-ZA') + ' · ' + growth;
+          const bar = document.createElement('div');
+          bar.style.cssText = 'height:8px;border-radius:4px;margin-top:.35rem;background:' + (name.includes('VOLKSWAGEN') ? '#004875' : '#6097ae');
+          bar.style.width = (100 * units / rows[0][1]) + '%';
+          item.append(bar);
+          ranks.append(item);
+        }
+      }
+      selector.disabled = false;
+      selector.addEventListener('change', drawMonthlyRanks);
+      drawMonthlyRanks();
+    } catch {
+      ranks.textContent = 'Monthly sales could not be loaded.';
+    }
+  })();
+  </script>
+  <div class="chart-card manufacturer-card">
     <div class="manufacturer-controls">
       <div><h3 id="manufacturerPeriod">Domestic new vehicle sales</h3><p id="manufacturerTotal" class="sub" aria-live="polite"></p></div>
       <label for="manufacturerYear">Ending year<select id="manufacturerYear" disabled></select></label>
