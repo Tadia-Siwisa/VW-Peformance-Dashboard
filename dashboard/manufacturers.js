@@ -9,7 +9,7 @@
   }
   try {
     const [years, marks] = await Promise.all([
-      load('assets/manufacturer-comparisons.json'),
+      load('assets/manufacturer-comparisons.json?v=nov-2026'),
       load('assets/manufacturer-logos/mapping.json')
     ]);
     function draw() {
@@ -17,7 +17,7 @@
       const {years: periods, months, totals, groups} = years[year];
       const range = periods.length === 1 ? year : periods[0] + '–' + year;
       document.getElementById('manufacturerPeriod').textContent =
-        (months === 12 ? 'Full calendar years · ' : 'January–October · ') + range;
+        (months === 12 ? 'Full calendar years · ' : 'January–' + new Intl.DateTimeFormat('en', {month:'long',timeZone:'UTC'}).format(new Date(Date.UTC(2000, months - 1))) + ' · ') + range;
       summary.textContent = 'Top 10 by ' + year + ' domestic sales';
       const legend = document.getElementById('manufacturerLegend');
       legend.replaceChildren();
@@ -39,7 +39,7 @@
           const bar = document.createElement('div');
           bar.className = 'manufacturer-series tone-' + i;
           bar.style.setProperty('--ratio', (units || 0) / maximum);
-          const value = units === null ? '—' : formatVehicleCount(units);
+          const value = units === null ? 'N/R' : formatVehicleCount(units);
           let detail = name + ' · ' + periods[i] + ' · ';
           if (units === null) detail += 'No separate reported sales figure';
           else {
