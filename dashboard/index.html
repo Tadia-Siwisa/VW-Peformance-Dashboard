@@ -1,11 +1,15 @@
 <!DOCTYPE html>
 
-<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Volkswagen Group SA | Domestic sales</title><meta content="South African domestic vehicle sales dashboard, January–October 2025 and 2026." name="description"/><link href="style.css?v=100193ae" rel="stylesheet"/><link href="market.css?v=20261120-r2" rel="stylesheet"/><link rel="stylesheet" href="manufacturers.css?v=three-years"/><link rel="stylesheet" href="local-share.css?v=2"/><style>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Volkswagen Group SA | Domestic sales</title><meta content="South African domestic vehicle sales dashboard, January–October 2025 and 2026." name="description"/><link href="style.css?v=100193ae" rel="stylesheet"/><link href="market.css?v=20261120-r2" rel="stylesheet"/><link rel="stylesheet" href="manufacturers.css?v=three-years"/><style>
 .forecast-row {display:flex; align-items:center; flex-wrap:wrap; gap:4px 16px; justify-content:space-between}
 .forecast-key {display:inline-flex; align-items:center; gap:7px; margin-inline-start:auto; white-space:nowrap; font-size:.85rem; color:#001e50}
 .forecast-key[hidden] {display:none}
 .forecast-key::before {content:""; width:32px; border-top:3px dashed #007fa3}
-</style></head><body>
+#monthlyShareBars li{display:grid;grid-template-columns:clamp(4.8rem,17%,8rem) minmax(0,1fr) 4.2rem;align-items:center;gap:.5rem;margin:1rem 0;font-size:.9rem}
+#monthlyShareBars .track{height:1.1rem;background:#edf1f5;border-radius:3px;overflow:hidden}
+#monthlyShareBars .fill{display:block;height:100%}
+#monthlyShareBars .reading{text-align:right;font-variant-numeric:tabular-nums}
+#monthlyShareBars small{display:block;color:#465766}</style></head><body>
 <header><a class="identity" href="#market"><img alt="Volkswagen" class="vw-mark" height="44" src="assets/vw-logo.svg" width="44"/><span>Volkswagen Group<br/><b>Market performance</b></span></a><nav aria-label="Dashboard views"><a class="active" href="#market" id="localTab">Local Market</a><a href="#overview" id="vwTab">VW Performance</a></nav></header>
 <main><section id="market" aria-labelledby="marketTitle"><div class="intro market-hero"><div class="eyebrow">DOMESTIC NEW-VEHICLE SALES</div><div class="heading"><h1 id="marketTitle">South African <strong>market performance.</strong></h1></div><label class="market-month-label">KPI month<select id="marketMonth" aria-label="Market KPI month"></select></label><p class="scope">Passenger, light commercial, medium and heavy commercial vehicles · Exports excluded</p><div id="marketKpis" class="kpis" aria-live="polite"></div><ul id="marketTakeaway" class="takeaway" aria-live="polite"></ul></div><h2 class="market-section-heading">Historical market sales</h2><p class="sub market-description">Domestic new-vehicle sales across all reported categories · Exports and used vehicles excluded · January 2012–November 2026</p><div class="chart-card" id="marketPanel"><div class="market-controls"><label>From year<select id="marketStart" aria-label="Market start year"></select></label><label>From month<select id="marketStartMonth" aria-label="Market start month"></select></label><label>To year<select id="marketEnd" aria-label="Market end year"></select></label><label>To month<select id="marketEndMonth" aria-label="Market end month"></select></label><label>View<select id="marketMode"><option value="monthly">Monthly sales</option><option value="annual">Annual sales</option></select></label><button type="button" id="marketReset">Reset filters</button></div><h2 id="marketChartTitle" class="chart-title">Monthly new vehicle sales</h2><div class="forecast-row"><p class="source" id="marketChartNote">Loading historical data…</p><span class="forecast-key" id="marketForecastKey" hidden>Forecast</span></div><div id="marketChart" class="chart" aria-label="Historical market sales chart"></div><p id="marketReadout" class="readout" aria-live="polite">Select a chart observation for its exact value.</p><p class="chart-data-link"><a href="assets/domestic-sales-with-forecasts.csv" download>Sales data including forecasts (CSV) ↗</a> · <a href="assets/forecast-history.csv" download>Forecast history (CSV) ↗</a> · <a href="assets/market-provenance-2012-2026.csv" download>Source records &amp; audit notes (CSV) ↗</a> · <a href="https://github.com/Tadia-Siwisa/VW-Peformance-Dashboard/blob/main/notes/Methodology.md#9-historical-all-market-working-series-20122026">Methodology ↗</a></p></div><aside class="insight-tile sales-insights"><div class="eyebrow">HISTORICAL CONTEXT</div><h3>Market resilience, recovery and renewed expansion</h3><p>The South African new-vehicle market has demonstrated resilience rather than uninterrupted long-term growth. Sales declined from the early-2010s highs before stabilising at lower levels, then fell sharply during the COVID-19 disruption in 2020. Recovery was gradual and uneven through 2024, followed by stronger expansion in 2025 and 2026. </p><h4 id="localInsightPeriod">January–November 2026 · domestic market</h4><p id="localInsightBody">South Africa recorded 57,659 domestic new-vehicle sales in November, compared with 54,765 in the same month a year earlier in the dashboard series. Across January–November 2026, sales reached 611,951, a year-on-year change of 11.6%.</p></aside>
 <section id="manufacturers" aria-labelledby="manufacturerTitle">
@@ -118,21 +122,33 @@
           return;
         }
         period.textContent = label(month) + ' ' + month.slice(0,4) + ' · ' + total.toLocaleString('en-ZA') + ' domestic vehicles sold';
-        for (const [name, units] of rows) {
+        const ranked = [...rows].sort((a,b) => b[1] - a[1]);
+        const axisMax = Math.max(30, 5 * Math.ceil(100 * ranked[0][1] / total / 5));
+        for (const [name, units] of ranked) {
           const [title, colour] = brands[name] || [name, '#545454'];
           const share = 100 * units / total;
           const prior = priorSales[name];
           const delta = Number.isFinite(prior) && priorTotal > 0 ? Number((share - 100 * prior / priorTotal).toFixed(1)) : null;
           const change = delta === null ? 'Prior share unavailable' : (delta > 0 ? '+' : '') + delta.toFixed(1) + ' pp';
           const item = document.createElement('li');
-          item.style.marginBlock = '1rem';
-          const value = document.createElement('strong');
-          value.textContent = title + ' · ' + share.toFixed(1) + '%';
-          const bar = document.createElement('div');
-          bar.style.cssText = 'height:.55rem;margin-top:.35rem;border-radius:.2rem';
-          bar.style.width = share + '%';
+          const label = document.createElement('span');
+          label.textContent = title;
+          const track = document.createElement('div');
+          track.className = 'track';
+          track.setAttribute('aria-hidden','true');
+          const bar = document.createElement('i');
+          bar.className = 'fill';
+          bar.style.width = (100 * share / axisMax) + '%';
           bar.style.backgroundColor = colour;
-          item.append(value, document.createTextNode(' · ' + change), bar);
+          track.append(bar);
+          const reading = document.createElement('span');
+          reading.className = 'reading';
+          const value = document.createElement('strong');
+          value.textContent = share.toFixed(1) + '%';
+          const movement = document.createElement('small');
+          movement.textContent = change;
+          reading.append(value, movement);
+          item.append(label, track, reading);
           list.append(item);
         }
       }
@@ -181,18 +197,9 @@
     <p class="chart-data-link"><a href="assets/manufacturer-sales.xlsx" download>Manufacturer sales and source reports (Excel) ↗</a></p>
   </div>
 </section>
-<section aria-label="Competitor growth">
-  <div id="competitors" class="chart-card gaining-card">
-    <div class="manufacturer-controls"><div><h3>Who is gaining ground?</h3><p class="sub">The five best-selling manufacturers in the selected period, ranked by domestic sales.</p></div><label for="gainingYears">Compare years<select id="gainingYears" disabled></select></label></div>
-    <p class="source" id="gainingBenchmark" aria-live="polite"></p>
-    <div class="growth-table-scroll"><table id="gainingTable"><thead><tr><th scope="col">Manufacturer</th><th scope="col">Sales growth</th><th scope="col">Growth vs VW</th><th scope="col">Share change</th><th scope="col">Growth vs market</th></tr></thead><tbody></tbody></table></div>
-    <p id="competitorWatch" class="source" aria-live="polite"></p>
-    <p class="source">Sales rank is based on domestic units sold. Growth compares the two periods shown. A dash indicates no comparable prior sales figure. Differences are in percentage points (pp).</p>
-    <p class="chart-data-link"><a href="assets/manufacturer-sales.xlsx" download>Manufacturer sales and source reports (Excel) ↗</a></p>
-  </div>
-</section></section>
+</section>
 <section class="intro" id="overview"><div class="eyebrow">SOUTH AFRICA · DOMESTIC NEW-VEHICLE SALES</div><div class="heading"><h1>Current <strong>performance.</strong></h1><div class="year-controls"><label>Year <select id="vwKpiYear"></select></label><label>Month <select id="month" aria-label="KPI month"></select></label></div></div><p class="scope">Passenger, light commercial and commercial vehicles · Exports excluded</p><div class="kpis" id="kpis"></div><ul aria-live="polite" class="takeaway" id="takeaway"></ul></section>
-<div class="jump"><a href="#sales">Sales trend</a><a href="#models">Models</a><a href="#growth">Growth</a><a href="#competitors">Competitor growth</a><a href="#conclusion">Conclusion</a></div>
+<div class="jump"><a href="#sales">Sales trend</a><a href="#models">Models</a><a href="#growth">Growth</a><a href="#conclusion">Conclusion</a></div>
 <section id="sales"><div class="eyebrow">01 / OVERALL PERFORMANCE</div><div class="chart-card"><h2 class="chart-title">Monthly domestic sales</h2><p class="sub">Volkswagen Group SA domestic new-vehicle sales · Passenger, light commercial and commercial vehicles · Exports excluded</p><div class="year-controls"><label id="vwSalesYearLabel">Year <select id="vwSalesYear"></select></label></div><div class="forecast-row"><p class="source" id="salesModeNote"></p><span class="forecast-key" id="vwForecastKey" hidden>Forecast using November data</span></div><div class="chart" id="salesChart"></div><p aria-live="polite" id="salesReadout"></p><p class="chart-data-link"><a href="assets/domestic-sales-with-forecasts.csv" download>Sales data including forecasts (CSV) ↗</a> · <a href="assets/forecast-history.csv" download>Forecast history (CSV) ↗</a> · <a href="assets/manufacturer-sales.xlsx" download>Data sources <span aria-hidden="true">↗</span></a> <span class="chart-data-hint">Excel (.xlsx)</span></p></div><aside aria-labelledby="salesInsightsTitle" class="insight-tile sales-insights">
 <div class="eyebrow" id="salesInsightPeriod">January–November 2026 · actual sales</div>
 <div class="insight-summary"><div><h3 id="salesInsightsTitle">Volkswagen sold 60,296 vehicles in January–November 2026</h3><p id="salesInsightBody">November sales totalled 5,381 vehicles. That compares with 6,044 a year earlier, a year-on-year change of -11.0%.</p></div><div class="insight-stat"><strong id="salesInsightRate">2.8%</strong><span>Period sales growth</span><small id="salesInsightDelta">1,643 more vehicles year on year</small></div></div>
@@ -259,5 +266,5 @@
   sales();
   growthInsight();
 })();
-</script><script src="market.js?v=november-refresh-2" defer></script><script src="manufacturers.js?v=three-years" defer></script><script src="local-share.js?v=monthly-share" defer></script></body></html>
+</script><script src="market.js?v=november-refresh-2" defer></script><script src="manufacturers.js?v=three-years" defer></script></body></html>
 
