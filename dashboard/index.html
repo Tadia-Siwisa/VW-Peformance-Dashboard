@@ -15,6 +15,12 @@
     <ol id="monthlyRanks" aria-live="polite" style="padding-inline-start:2rem"></ol>
     <p class="source">Sources · <a href="assets/manufacturer-sales.xlsx">Historical manufacturer reports</a> · <a href="https://topauto.co.za/news/169848/best-selling-car-brands-in-south-africa-62/">November 2026 rankings</a></p>
   </div>
+  <div class="chart-card" id="share">
+    <h3>Market share by manufacturer</h3>
+    <p class="sub" id="monthlySharePeriod"></p>
+    <ol id="monthlyShareBars" aria-label="Top five manufacturers by market share" style="list-style:none;padding:0"></ol>
+    <p class="source">Share of all domestic new-vehicle sales. Change from the previous month is in percentage points (pp).</p>
+  </div>
   <script>
   (async function () {
     const selector = document.getElementById('manufacturerMonth');
@@ -101,9 +107,39 @@
       yearSelect.disabled=false;
       yearSelect.addEventListener('change',changeYear);
       new ResizeObserver(drawTrend).observe(plot);
+      const shareContext = {"2024-01": {"total": 41636, "priorTotal": 40329, "priorSales": {"TOYOTA": 11200, "VOLKSWAGEN GROUP SA": 5274, "SUZUKI AUTO": 3355, "FORD MOTOR COMPANY": 2489, "NISSAN": 1900}}, "2024-02": {"total": 44749, "priorTotal": 41636, "priorSales": {"TOYOTA": 10855, "VOLKSWAGEN GROUP SA": 5522, "SUZUKI AUTO": 5235, "NISSAN": 2315, "FORD MOTOR COMPANY": 2420}}, "2024-03": {"total": 44237, "priorTotal": 44749, "priorSales": {"TOYOTA": 11524, "VOLKSWAGEN GROUP SA": 5333, "SUZUKI AUTO": 5221, "NISSAN": 2739, "ISUZU MOTORS SOUTH AFRICA": 2101}}, "2024-04": {"total": 38172, "priorTotal": 44237, "priorSales": {"TOYOTA": 11109, "SUZUKI AUTO": 4335, "VOLKSWAGEN GROUP SA": 5219, "FORD MOTOR COMPANY": 2409, "HYUNDAI AUTOMOTIVE SOUTH AFRICA": 2436}}, "2024-05": {"total": 37105, "priorTotal": 38172, "priorSales": {"TOYOTA": 8541, "VOLKSWAGEN GROUP SA": 4758, "SUZUKI AUTO": 4891, "FORD MOTOR COMPANY": 2614, "HYUNDAI AUTOMOTIVE SOUTH AFRICA": 2134}}, "2024-06": {"total": 40072, "priorTotal": 37105, "priorSales": {"TOYOTA": 8795, "VOLKSWAGEN GROUP SA": 4939, "SUZUKI AUTO": 4101, "FORD MOTOR COMPANY": 2860, "HYUNDAI AUTOMOTIVE SOUTH AFRICA": 2185}}, "2024-07": {"total": 44229, "priorTotal": 40072, "priorSales": {"TOYOTA": 9743, "VOLKSWAGEN GROUP SA": 5514, "SUZUKI AUTO": 4297, "FORD MOTOR COMPANY": 2404, "HYUNDAI AUTOMOTIVE SOUTH AFRICA": 2367}}, "2024-08": {"total": 43588, "priorTotal": 44229, "priorSales": {"TOYOTA": 11131, "VOLKSWAGEN GROUP SA": 6178, "SUZUKI AUTO": 4816, "FORD MOTOR COMPANY": 2901, "HYUNDAI AUTOMOTIVE SOUTH AFRICA": 2699}}, "2024-09": {"total": 44081, "priorTotal": 43588, "priorSales": {"TOYOTA": 10656, "VOLKSWAGEN GROUP SA": 5645, "SUZUKI AUTO": 5131, "HYUNDAI AUTOMOTIVE SOUTH AFRICA": 2721, "FORD MOTOR COMPANY": 2960}}, "2024-10": {"total": 47924, "priorTotal": 44081, "priorSales": {"TOYOTA": 10890, "VOLKSWAGEN GROUP SA": 5885, "SUZUKI AUTO": 5023, "FORD MOTOR COMPANY": 2823, "HYUNDAI AUTOMOTIVE SOUTH AFRICA": 2841}}, "2024-11": {"total": 48585, "priorTotal": 47924, "priorSales": {"TOYOTA": 11891, "VOLKSWAGEN GROUP SA": 6340, "SUZUKI AUTO": 6006, "FORD MOTOR COMPANY": 2965, "HYUNDAI AUTOMOTIVE SOUTH AFRICA": 2913}}, "2024-12": {"total": 41273, "priorTotal": 48585, "priorSales": {"TOYOTA": 12106, "VOLKSWAGEN GROUP SA": 6321, "SUZUKI AUTO": 6004, "HYUNDAI AUTOMOTIVE SOUTH AFRICA": 2940, "FORD MOTOR COMPANY": 3071}}, "2025-01": {"total": 46398, "priorTotal": 41273, "priorSales": {"TOYOTA": 11422, "SUZUKI AUTO": 4514, "VOLKSWAGEN GROUP SA": 4832, "HYUNDAI AUTOMOTIVE SOUTH AFRICA": 2826, "FORD MOTOR COMPANY": 2607}}, "2025-02": {"total": 47978, "priorTotal": 46398, "priorSales": {"TOYOTA": 12152, "SUZUKI AUTO": 6399, "VOLKSWAGEN GROUP SA": 5676, "HYUNDAI AUTOMOTIVE SOUTH AFRICA": 2760, "FORD MOTOR COMPANY": 2467}}, "2025-03": {"total": 49493, "priorTotal": 47978, "priorSales": {"TOYOTA": 11743, "SUZUKI AUTO": 6044, "VOLKSWAGEN GROUP SA": 5249, "HYUNDAI AUTOMOTIVE SOUTH AFRICA": 3074, "FORD MOTOR COMPANY": 2900}}, "2025-04": {"total": 42401, "priorTotal": 49493, "priorSales": {"TOYOTA": 11660, "SUZUKI AUTO": 5284, "VOLKSWAGEN GROUP SA": 4913, "HYUNDAI AUTOMOTIVE SOUTH AFRICA": 3103, "FORD MOTOR COMPANY": 2907}}, "2025-05": {"total": 45308, "priorTotal": 42401, "priorSales": {"TOYOTA": 10363, "SUZUKI AUTO": 5977, "VOLKSWAGEN GROUP SA": 3973, "HYUNDAI AUTOMOTIVE SOUTH AFRICA": 3007, "FORD MOTOR COMPANY": 2398}}, "2025-06": {"total": 47294, "priorTotal": 45308, "priorSales": {"TOYOTA": 10330, "SUZUKI AUTO": 5536, "VOLKSWAGEN GROUP SA": 4582, "FORD MOTOR COMPANY": 2932, "HYUNDAI AUTOMOTIVE SOUTH AFRICA": 3251}}, "2025-07": {"total": 51383, "priorTotal": 47294, "priorSales": {"TOYOTA": 11690, "SUZUKI AUTO": 5221, "VOLKSWAGEN GROUP SA": 4973, "HYUNDAI AUTOMOTIVE SOUTH AFRICA": 2905, "FORD MOTOR COMPANY": 3058}}, "2025-08": {"total": 51880, "priorTotal": 51383, "priorSales": {"TOYOTA": 12694, "SUZUKI AUTO": 6257, "VOLKSWAGEN GROUP SA": 5738, "HYUNDAI AUTOMOTIVE SOUTH AFRICA": 3161, "FORD MOTOR COMPANY": 2877}}, "2025-09": {"total": 54700, "priorTotal": 51880, "priorSales": {"TOYOTA": 13276, "SUZUKI AUTO": 6534, "VOLKSWAGEN GROUP SA": 5521, "FORD MOTOR COMPANY": 2968, "HYUNDAI AUTOMOTIVE SOUTH AFRICA": 3007}}, "2025-10": {"total": 55956, "priorTotal": 54700, "priorSales": {"TOYOTA": 14146, "SUZUKI AUTO": 6072, "VOLKSWAGEN GROUP SA": 5763, "HYUNDAI AUTOMOTIVE SOUTH AFRICA": 3005, "FORD MOTOR COMPANY": 3093}}, "2025-11": {"total": 54896, "priorTotal": 55956, "priorSales": {"TOYOTA": 13559, "SUZUKI AUTO": 6890, "VOLKSWAGEN GROUP SA": 6221, "FORD MOTOR COMPANY": 2946, "HYUNDAI AUTOMOTIVE SOUTH AFRICA": 3017}}, "2025-12": {"total": 48983, "priorTotal": 54896, "priorSales": {"TOYOTA": 13576, "VOLKSWAGEN GROUP SA": 6044, "SUZUKI AUTO": 6385, "HYUNDAI AUTOMOTIVE SOUTH AFRICA": 3051, "FORD MOTOR COMPANY": 3095}}, "2026-01": {"total": 50073, "priorTotal": 48983, "priorSales": {"TOYOTA": 12933, "SUZUKI AUTO": 4961, "VOLKSWAGEN GROUP SA": 5014, "HYUNDAI AUTOMOTIVE SOUTH AFRICA": 3068, "FORD MOTOR COMPANY": 2987}}, "2026-02": {"total": 53455, "priorTotal": 50073, "priorSales": {"TOYOTA": 11786, "SUZUKI AUTO": 6410, "VOLKSWAGEN GROUP SA": 4774, "HYUNDAI AUTOMOTIVE SOUTH AFRICA": 3048, "FORD MOTOR COMPANY": 2678}}, "2026-03": {"total": 58060, "priorTotal": 53455, "priorSales": {"TOYOTA": 12272, "VOLKSWAGEN GROUP SA": 4895, "SUZUKI AUTO": 6562, "ISUZU MOTORS SOUTH AFRICA": 2371, "HYUNDAI AUTOMOTIVE SOUTH AFRICA": 3136}}, "2026-04": {"total": 47979, "priorTotal": 58060, "priorSales": {"TOYOTA": 13323, "SUZUKI AUTO": 5047, "VOLKSWAGEN GROUP SA": 5574, "HYUNDAI AUTOMOTIVE SOUTH AFRICA": 3258, "FORD MOTOR COMPANY": 2828}}, "2026-05": {"total": 51071, "priorTotal": 47979, "priorSales": {"TOYOTA": 10188, "SUZUKI AUTO": 5363, "VOLKSWAGEN GROUP SA": 4814, "HYUNDAI AUTOMOTIVE SOUTH AFRICA": 2857, "FORD MOTOR COMPANY": 2702}}, "2026-06": {"total": 54482, "priorTotal": 51071, "priorSales": {"TOYOTA": 10667, "SUZUKI AUTO": 5546, "VOLKSWAGEN GROUP SA": 5295, "HYUNDAI AUTOMOTIVE SOUTH AFRICA": 3054, "FORD MOTOR COMPANY": 2932}}, "2026-07": {"total": 57708, "priorTotal": 54482, "priorSales": {"TOYOTA": 12417, "SUZUKI AUTO": 5689, "VOLKSWAGEN GROUP SA": 5613, "HYUNDAI AUTOMOTIVE SOUTH AFRICA": 2986, "FORD MOTOR COMPANY": 2961}}, "2026-08": {"total": 57898, "priorTotal": 57708, "priorSales": {"TOYOTA": 14142, "SUZUKI AUTO": 5994, "VOLKSWAGEN GROUP SA": 5799, "FORD MOTOR COMPANY": 2927, "HYUNDAI AUTOMOTIVE SOUTH AFRICA": 3058}}, "2026-09": {"total": 61645, "priorTotal": 57898, "priorSales": {"TOYOTA": 13814, "SUZUKI AUTO": 6505, "VOLKSWAGEN GROUP SA": 5668, "FORD MOTOR COMPANY": 3202, "HYUNDAI AUTOMOTIVE SOUTH AFRICA": 3034}}, "2026-10": {"total": 61890, "priorTotal": 61645, "priorSales": {"TOYOTA": 15366, "SUZUKI AUTO": 6668, "VOLKSWAGEN GROUP SA": 5968, "FORD MOTOR COMPANY": 3190, "HYUNDAI AUTOMOTIVE SOUTH AFRICA": 3057}}, "2026-11": {"total": 57659, "priorTotal": 61890, "priorSales": {"TOYOTA": 14495, "SUZUKI AUTO": 7292, "VOLKSWAGEN GROUP SA": 6515, "FORD MOTOR COMPANY": 3353, "HYUNDAI AUTOMOTIVE SOUTH AFRICA": 3207}}};
+      function drawShare(month, rows) {
+        const {total, priorTotal, priorSales} = shareContext[month] || {};
+        const list = document.getElementById('monthlyShareBars');
+        const period = document.getElementById('monthlySharePeriod');
+        list.replaceChildren();
+        if (!total) {
+          period.textContent = 'Market total unavailable for ' + month;
+          return;
+        }
+        period.textContent = label(month) + ' ' + month.slice(0,4) + ' · ' + total.toLocaleString('en-ZA') + ' domestic vehicles sold';
+        for (const [name, units] of rows) {
+          const [title, colour] = brands[name] || [name, '#545454'];
+          const share = 100 * units / total;
+          const prior = priorSales[name];
+          const delta = Number.isFinite(prior) && priorTotal > 0 ? Number((share - 100 * prior / priorTotal).toFixed(1)) : null;
+          const change = delta === null ? 'Prior share unavailable' : (delta > 0 ? '+' : '') + delta.toFixed(1) + ' pp';
+          const item = document.createElement('li');
+          item.style.marginBlock = '1rem';
+          const value = document.createElement('strong');
+          value.textContent = title + ' · ' + share.toFixed(1) + '%';
+          const bar = document.createElement('div');
+          bar.style.cssText = 'height:.55rem;margin-top:.35rem;border-radius:.2rem';
+          bar.style.width = share + '%';
+          bar.style.backgroundColor = colour;
+          item.append(value, document.createTextNode(' · ' + change), bar);
+          list.append(item);
+        }
+      }
       function drawMonthlyRanks() {
         const month = selector.value;
         const rows = months[month];
+        drawShare(month, rows);
         const priorDate = new Date(month + '-01T00:00:00Z');
         priorDate.setUTCMonth(priorDate.getUTCMonth() - 1);
         const priorRows = months[priorDate.toISOString().slice(0, 7)];
@@ -145,13 +181,7 @@
     <p class="chart-data-link"><a href="assets/manufacturer-sales.xlsx" download>Manufacturer sales and source reports (Excel) ↗</a></p>
   </div>
 </section>
-<section id="share" aria-labelledby="localShareTitle">
-  <h2 id="localShareTitle" class="market-section-heading">Market share by manufacturer</h2>
-  <div class="chart-card">
-    <div class="manufacturer-controls"><div><h3 id="sharePeriod">Domestic market share</h3><p class="sub" id="shareTotal" aria-live="polite"></p></div><label for="shareYear">Year<select id="shareYear" disabled></select></label></div>
-    <div class="share-layout"><svg id="localPie" viewBox="0 0 200 200" role="img"></svg><ul id="localShareLegend" aria-label="Manufacturer shares and sales"></ul></div>
-    <p class="source">Share of domestic new vehicle sales in the original monthly NAAMSA reports. Others combines manufacturers outside the top ten.</p>
-  </div>
+<section aria-label="Competitor growth">
   <div id="competitors" class="chart-card gaining-card">
     <div class="manufacturer-controls"><div><h3>Who is gaining ground?</h3><p class="sub">The five best-selling manufacturers in the selected period, ranked by domestic sales.</p></div><label for="gainingYears">Compare years<select id="gainingYears" disabled></select></label></div>
     <p class="source" id="gainingBenchmark" aria-live="polite"></p>
@@ -229,4 +259,5 @@
   sales();
   growthInsight();
 })();
-</script><script src="market.js?v=november-refresh-2" defer></script><script src="manufacturers.js?v=three-years" defer></script><script src="local-share.js?v=compact-counts" defer></script></body></html>
+</script><script src="market.js?v=november-refresh-2" defer></script><script src="manufacturers.js?v=three-years" defer></script><script src="local-share.js?v=monthly-share" defer></script></body></html>
+
