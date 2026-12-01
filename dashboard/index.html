@@ -12,13 +12,13 @@
 }
 #monthlyShareBars li {
   display: grid;
-  grid-template-rows: 3.5rem 10rem auto;
+  grid-template-rows: 13.5rem auto;
   text-align: center;
   overflow-wrap: anywhere;
 }
-#monthlyShareBars .reading { align-self: end; padding-bottom: .4rem; font-variant-numeric: tabular-nums; }
+#monthlyShareBars .reading { padding-bottom: .4rem; font-variant-numeric: tabular-nums; }
 #monthlyShareBars small { display: block; color: #465766; }
-#monthlyShareBars .track { display: flex; justify-content: center; align-items: end; border-bottom: 1px solid #9baab5; }
+#monthlyShareBars .track { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; border-bottom: 1px solid #9baab5; }
 #monthlyShareBars .fill { width: min(64%, 4rem); border-radius: 3px 3px 0 0; }
 #monthlyShareBars .manufacturer { padding-top: .4rem; font-size: .875rem; }
 </style></head><body>
@@ -27,12 +27,12 @@
 <section id="manufacturers" aria-labelledby="manufacturerTitle">
   <h2 class="market-section-heading" id="manufacturerTitle">New vehicle sales by manufacturer</h2>
   <div class="chart-card manufacturer-card">
-    <div class="manufacturer-controls"><div><h3>Monthly sales by manufacturer</h3><p class="sub">Domestic vehicles sold while each manufacturer ranked in the monthly top five.</p></div><label>Year<select id="manufacturerTrendYear" disabled></select></label></div><div id="manufacturerTrendLegend" style="display:flex;gap:.5rem 1rem;flex-wrap:wrap;margin:1rem 0"></div><div id="manufacturerTrendPlot"></div><div class="manufacturer-controls"><h4>Monthly sales and rank changes</h4><label>Month<select id="manufacturerMonth" disabled></select></label></div>
+    <div class="manufacturer-controls"><div><h3>Monthly sales by manufacturer</h3><p class="sub">Domestic vehicles sold while each manufacturer ranked in the monthly top five.</p></div><label>Year<select id="manufacturerTrendYear" disabled></select></label><label>Month<select id="manufacturerMonth" disabled></select></label></div><div id="manufacturerTrendLegend" style="display:flex;gap:.5rem 1rem;flex-wrap:wrap;margin:1rem 0"></div><div id="manufacturerTrendPlot"></div><div class="manufacturer-controls"><h4>Monthly sales and rank changes</h4></div>
     <ol id="monthlyRanks" aria-live="polite" style="padding-inline-start:2rem"></ol>
     <p class="source">Sources · <a href="assets/manufacturer-sales.xlsx">Historical manufacturer reports</a> · <a href="https://topauto.co.za/news/169848/best-selling-car-brands-in-south-africa-62/">November 2026 rankings</a></p>
   </div>
   <div class="chart-card" id="share">
-    <h3>Market share by manufacturer</h3>
+    <div class="manufacturer-controls"><h3>Market share by manufacturer</h3><label>Year<select id="shareYear" disabled></select></label><label>Month<select id="shareMonth" disabled></select></label></div>
     <p class="sub" id="monthlySharePeriod"></p>
     <ol id="monthlyShareBars" aria-label="Top five manufacturers by market share" style="list-style:none;padding:0"></ol>
     <p class="source">Share of all domestic new-vehicle sales. Change from the previous month is in percentage points (pp).</p>
@@ -55,10 +55,20 @@
         'ISUZU MOTORS SOUTH AFRICA': ['Isuzu','#a83d77'], 'NISSAN': ['Nissan','#536571']
       };
       const keys = Object.keys(months).sort();
+      const shareYear = document.getElementById('shareYear');
+      const shareMonth = document.getElementById('shareMonth');
       const hidden = new Set();
       const label = key => new Date(key + '-15T12:00:00Z').toLocaleDateString('en-ZA',{month:'short',timeZone:'UTC'});
       const years = [...new Set(keys.map(key => key.slice(0,4)))].reverse();
-      years.forEach(year => yearSelect.add(new Option(year,year)));
+      for (const control of [yearSelect, shareYear]) {
+        years.forEach(year => control.add(new Option(year,year)));
+      }
+      function fillMonths(year, control) {
+        const dates = keys.filter(key => key.startsWith(year + '-'));
+        control.replaceChildren();
+        dates.slice().reverse().forEach(key => control.add(new Option(label(key), key)));
+        return dates;
+      }
       function drawTrend() {
         const dates = keys.filter(key => key.startsWith(yearSelect.value + '-'));
         const names = [...new Set(dates.flatMap(key => months[key].map(row => row[0])))];
@@ -82,6 +92,11 @@
           element('line',{x1:left,x2:right,y1:pos,y2:pos,stroke:'#d4dce2'},svg);
           element('text',{x:left-6,y:pos+4,'text-anchor':'end',fill:'#415364','font-size':12},svg,(i*step/1000)+'k');
         }
+        const selectedIndex = dates.indexOf(selector.value);
+        if (selectedIndex >= 0) {
+          const pos = x(selectedIndex);
+          element('line',{x1:pos,x2:pos,y1:top,y2:bottom,stroke:'#657786','stroke-dasharray':'4 4'},svg);
+        }
         dates.forEach((key,i)=>{
           if(width>=520 || i%2===0 || (i===dates.length-1 && i%2===1))
             element('text',{x:x(i),y:240,'text-anchor':'middle',fill:'#415364','font-size':11},svg,label(key));
@@ -98,15 +113,13 @@
           });
           element('path',{d:path,stroke:colour,'stroke-width':2.6,fill:'none'},svg);
           points.forEach(([i,units])=>{
-            const point=element('circle',{cx:x(i),cy:y(units),r:3.5,fill:colour},svg);
+            const point=element('circle',{cx:x(i),cy:y(units),r:dates[i] === selector.value ? 5.5 : 3.5,fill:colour},svg);
             element('title',{},point,title+' · '+label(dates[i])+' · '+units.toLocaleString('en-ZA'));
           });
         });
       }
       function changeYear(){
-        const dates=keys.filter(key=>key.startsWith(yearSelect.value+'-'));
-        selector.replaceChildren();
-        dates.slice().reverse().forEach(key=>selector.add(new Option(label(key),key)));
+        const dates = fillMonths(yearSelect.value, selector);
         legend.replaceChildren();
         const names=[...new Set(dates.flatMap(key=>months[key].map(row=>row[0])))];
         names.forEach(name=>{
@@ -149,12 +162,12 @@
           label.textContent = title;
           const track = document.createElement('div');
           track.className = 'track';
-          track.setAttribute('aria-hidden','true');
+          
           const bar = document.createElement('i');
           bar.className = 'fill';
-          bar.style.height = (100 * share / axisMax) + '%';
+          bar.style.height = (10 * share / axisMax) + 'rem';
           bar.style.backgroundColor = colour;
-          track.append(bar);
+          bar.setAttribute('aria-hidden','true');
           const reading = document.createElement('span');
           reading.className = 'reading';
           const value = document.createElement('strong');
@@ -162,14 +175,14 @@
           const movement = document.createElement('small');
           movement.textContent = change;
           reading.append(value, movement);
-          item.append(reading, track, label);
+          track.append(reading, bar);
+          item.append(track, label);
           list.append(item);
         }
       }
       function drawMonthlyRanks() {
         const month = selector.value;
         const rows = months[month];
-        drawShare(month, rows);
         const priorDate = new Date(month + '-01T00:00:00Z');
         priorDate.setUTCMonth(priorDate.getUTCMonth() - 1);
         const priorRows = months[priorDate.toISOString().slice(0, 7)];
@@ -183,16 +196,27 @@
           if (priorRows) {
             const priorIndex = priorRows.findIndex(row => row[0] === name);
             const change = priorIndex - index;
-            let movement = 'Rank unchanged';
+            let movement = '';
             if (priorIndex < 0) movement = 'Entered top five';
             else if (change !== 0) movement = (change > 0 ? 'Up from #' : 'Down from #') + (priorIndex + 1);
-            item.textContent += ' · ' + movement;
+            if (movement) item.textContent += ' · ' + movement;
           }
           ranks.append(item);
         }
       }
       selector.disabled = false;
-      selector.addEventListener('change', drawMonthlyRanks);
+      selector.addEventListener('change', () => { drawTrend(); drawMonthlyRanks(); });
+      function refreshShare() {
+        drawShare(shareMonth.value, months[shareMonth.value]);
+      }
+      function changeShareYear() {
+        fillMonths(shareYear.value, shareMonth);
+        refreshShare();
+      }
+      shareYear.disabled = shareMonth.disabled = false;
+      shareYear.addEventListener('change', changeShareYear);
+      shareMonth.addEventListener('change', refreshShare);
+      changeShareYear();
       changeYear();
     } catch {
       ranks.textContent = 'Monthly sales could not be loaded.';
