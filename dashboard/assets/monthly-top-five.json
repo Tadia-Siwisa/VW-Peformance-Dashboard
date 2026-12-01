@@ -1,0 +1,947 @@
+{
+  "2024-01": [
+    [
+      "TOYOTA",
+      10855,
+      12532
+    ],
+    [
+      "VOLKSWAGEN GROUP SA",
+      5522,
+      5081
+    ],
+    [
+      "SUZUKI AUTO",
+      5235,
+      4357
+    ],
+    [
+      "FORD MOTOR COMPANY",
+      2420,
+      1661
+    ],
+    [
+      "NISSAN",
+      2315,
+      2927
+    ]
+  ],
+  "2024-02": [
+    [
+      "TOYOTA",
+      11524,
+      11560
+    ],
+    [
+      "VOLKSWAGEN GROUP SA",
+      5333,
+      5288
+    ],
+    [
+      "SUZUKI AUTO",
+      5221,
+      4309
+    ],
+    [
+      "NISSAN",
+      2739,
+      3172
+    ],
+    [
+      "FORD MOTOR COMPANY",
+      2732,
+      2499
+    ]
+  ],
+  "2024-03": [
+    [
+      "TOYOTA",
+      11109,
+      13406
+    ],
+    [
+      "VOLKSWAGEN GROUP SA",
+      5219,
+      6139
+    ],
+    [
+      "SUZUKI AUTO",
+      4335,
+      3734
+    ],
+    [
+      "NISSAN",
+      3995,
+      3012
+    ],
+    [
+      "ISUZU MOTORS SOUTH AFRICA",
+      2587,
+      2691
+    ]
+  ],
+  "2024-04": [
+    [
+      "TOYOTA",
+      8541,
+      9423
+    ],
+    [
+      "SUZUKI AUTO",
+      4891,
+      3620
+    ],
+    [
+      "VOLKSWAGEN GROUP SA",
+      4758,
+      4644
+    ],
+    [
+      "FORD MOTOR COMPANY",
+      2614,
+      2804
+    ],
+    [
+      "HYUNDAI AUTOMOTIVE SOUTH AFRICA",
+      2134,
+      2371
+    ]
+  ],
+  "2024-05": [
+    [
+      "TOYOTA",
+      8795,
+      11395
+    ],
+    [
+      "VOLKSWAGEN GROUP SA",
+      4939,
+      5259
+    ],
+    [
+      "SUZUKI AUTO",
+      4101,
+      3709
+    ],
+    [
+      "FORD MOTOR COMPANY",
+      2860,
+      2491
+    ],
+    [
+      "HYUNDAI AUTOMOTIVE SOUTH AFRICA",
+      2185,
+      2745
+    ]
+  ],
+  "2024-06": [
+    [
+      "TOYOTA",
+      9743,
+      13016
+    ],
+    [
+      "VOLKSWAGEN GROUP SA",
+      5514,
+      5578
+    ],
+    [
+      "SUZUKI AUTO",
+      4297,
+      4335
+    ],
+    [
+      "FORD MOTOR COMPANY",
+      2404,
+      2514
+    ],
+    [
+      "HYUNDAI AUTOMOTIVE SOUTH AFRICA",
+      2367,
+      2645
+    ]
+  ],
+  "2024-07": [
+    [
+      "TOYOTA",
+      11131,
+      10812
+    ],
+    [
+      "VOLKSWAGEN GROUP SA",
+      6178,
+      5797
+    ],
+    [
+      "SUZUKI AUTO",
+      4816,
+      4361
+    ],
+    [
+      "FORD MOTOR COMPANY",
+      2901,
+      2500
+    ],
+    [
+      "HYUNDAI AUTOMOTIVE SOUTH AFRICA",
+      2699,
+      2878
+    ]
+  ],
+  "2024-08": [
+    [
+      "TOYOTA",
+      10656,
+      12233
+    ],
+    [
+      "VOLKSWAGEN GROUP SA",
+      5645,
+      5972
+    ],
+    [
+      "SUZUKI AUTO",
+      5131,
+      4332
+    ],
+    [
+      "FORD MOTOR COMPANY",
+      2960,
+      2724
+    ],
+    [
+      "HYUNDAI AUTOMOTIVE SOUTH AFRICA",
+      2721,
+      2637
+    ]
+  ],
+  "2024-09": [
+    [
+      "TOYOTA",
+      10890,
+      12704
+    ],
+    [
+      "VOLKSWAGEN GROUP SA",
+      5885,
+      6316
+    ],
+    [
+      "SUZUKI AUTO",
+      5023,
+      4478
+    ],
+    [
+      "HYUNDAI AUTOMOTIVE SOUTH AFRICA",
+      2841,
+      2665
+    ],
+    [
+      "FORD MOTOR COMPANY",
+      2823,
+      2807
+    ]
+  ],
+  "2024-10": [
+    [
+      "TOYOTA",
+      11891,
+      12440
+    ],
+    [
+      "VOLKSWAGEN GROUP SA",
+      6340,
+      6595
+    ],
+    [
+      "SUZUKI AUTO",
+      6006,
+      4480
+    ],
+    [
+      "FORD MOTOR COMPANY",
+      2965,
+      2318
+    ],
+    [
+      "HYUNDAI AUTOMOTIVE SOUTH AFRICA",
+      2913,
+      2638
+    ]
+  ],
+  "2024-11": [
+    [
+      "TOYOTA",
+      12106,
+      11891
+    ],
+    [
+      "VOLKSWAGEN GROUP SA",
+      6321,
+      5513
+    ],
+    [
+      "SUZUKI AUTO",
+      6004,
+      4368
+    ],
+    [
+      "FORD MOTOR COMPANY",
+      3071,
+      2910
+    ],
+    [
+      "HYUNDAI AUTOMOTIVE SOUTH AFRICA",
+      2940,
+      2532
+    ]
+  ],
+  "2024-12": [
+    [
+      "TOYOTA",
+      11422,
+      11200
+    ],
+    [
+      "VOLKSWAGEN GROUP SA",
+      4832,
+      5274
+    ],
+    [
+      "SUZUKI AUTO",
+      4514,
+      3355
+    ],
+    [
+      "HYUNDAI AUTOMOTIVE SOUTH AFRICA",
+      2826,
+      2569
+    ],
+    [
+      "FORD MOTOR COMPANY",
+      2607,
+      2489
+    ]
+  ],
+  "2025-01": [
+    [
+      "TOYOTA",
+      12152,
+      10855
+    ],
+    [
+      "SUZUKI AUTO",
+      6399,
+      5235
+    ],
+    [
+      "VOLKSWAGEN GROUP SA",
+      5676,
+      5522
+    ],
+    [
+      "HYUNDAI AUTOMOTIVE SOUTH AFRICA",
+      2760,
+      2185
+    ],
+    [
+      "FORD MOTOR COMPANY",
+      2467,
+      2420
+    ]
+  ],
+  "2025-02": [
+    [
+      "TOYOTA",
+      11743,
+      11524
+    ],
+    [
+      "SUZUKI AUTO",
+      6044,
+      5221
+    ],
+    [
+      "VOLKSWAGEN GROUP SA",
+      5249,
+      5333
+    ],
+    [
+      "HYUNDAI AUTOMOTIVE SOUTH AFRICA",
+      3074,
+      2512
+    ],
+    [
+      "FORD MOTOR COMPANY",
+      2900,
+      2732
+    ]
+  ],
+  "2025-03": [
+    [
+      "TOYOTA",
+      11660,
+      11109
+    ],
+    [
+      "SUZUKI AUTO",
+      5284,
+      4335
+    ],
+    [
+      "VOLKSWAGEN GROUP SA",
+      4913,
+      5219
+    ],
+    [
+      "HYUNDAI AUTOMOTIVE SOUTH AFRICA",
+      3103,
+      2436
+    ],
+    [
+      "FORD MOTOR COMPANY",
+      2907,
+      2409
+    ]
+  ],
+  "2025-04": [
+    [
+      "TOYOTA",
+      10363,
+      8541
+    ],
+    [
+      "SUZUKI AUTO",
+      5977,
+      4891
+    ],
+    [
+      "VOLKSWAGEN GROUP SA",
+      3973,
+      4758
+    ],
+    [
+      "HYUNDAI AUTOMOTIVE SOUTH AFRICA",
+      3007,
+      2134
+    ],
+    [
+      "FORD MOTOR COMPANY",
+      2398,
+      2614
+    ]
+  ],
+  "2025-05": [
+    [
+      "TOYOTA",
+      10330,
+      8795
+    ],
+    [
+      "SUZUKI AUTO",
+      5536,
+      4101
+    ],
+    [
+      "VOLKSWAGEN GROUP SA",
+      4582,
+      4939
+    ],
+    [
+      "HYUNDAI AUTOMOTIVE SOUTH AFRICA",
+      3251,
+      2185
+    ],
+    [
+      "FORD MOTOR COMPANY",
+      2932,
+      2860
+    ]
+  ],
+  "2025-06": [
+    [
+      "TOYOTA",
+      11690,
+      9743
+    ],
+    [
+      "SUZUKI AUTO",
+      5221,
+      4297
+    ],
+    [
+      "VOLKSWAGEN GROUP SA",
+      4973,
+      5514
+    ],
+    [
+      "FORD MOTOR COMPANY",
+      3058,
+      2404
+    ],
+    [
+      "HYUNDAI AUTOMOTIVE SOUTH AFRICA",
+      2905,
+      2367
+    ]
+  ],
+  "2025-07": [
+    [
+      "TOYOTA",
+      12694,
+      11131
+    ],
+    [
+      "SUZUKI AUTO",
+      6257,
+      4816
+    ],
+    [
+      "VOLKSWAGEN GROUP SA",
+      5738,
+      6178
+    ],
+    [
+      "HYUNDAI AUTOMOTIVE SOUTH AFRICA",
+      3161,
+      2699
+    ],
+    [
+      "FORD MOTOR COMPANY",
+      2877,
+      2901
+    ]
+  ],
+  "2025-08": [
+    [
+      "TOYOTA",
+      13276,
+      10656
+    ],
+    [
+      "SUZUKI AUTO",
+      6534,
+      5131
+    ],
+    [
+      "VOLKSWAGEN GROUP SA",
+      5521,
+      5645
+    ],
+    [
+      "HYUNDAI AUTOMOTIVE SOUTH AFRICA",
+      3007,
+      2721
+    ],
+    [
+      "FORD MOTOR COMPANY",
+      2968,
+      2960
+    ]
+  ],
+  "2025-09": [
+    [
+      "TOYOTA",
+      14146,
+      10890
+    ],
+    [
+      "SUZUKI AUTO",
+      6072,
+      5023
+    ],
+    [
+      "VOLKSWAGEN GROUP SA",
+      5763,
+      5885
+    ],
+    [
+      "FORD MOTOR COMPANY",
+      3093,
+      2823
+    ],
+    [
+      "HYUNDAI AUTOMOTIVE SOUTH AFRICA",
+      3005,
+      2841
+    ]
+  ],
+  "2025-10": [
+    [
+      "TOYOTA",
+      13559,
+      11891
+    ],
+    [
+      "SUZUKI AUTO",
+      6890,
+      6006
+    ],
+    [
+      "VOLKSWAGEN GROUP SA",
+      6221,
+      6340
+    ],
+    [
+      "HYUNDAI AUTOMOTIVE SOUTH AFRICA",
+      3017,
+      2913
+    ],
+    [
+      "FORD MOTOR COMPANY",
+      2946,
+      2965
+    ]
+  ],
+  "2025-11": [
+    [
+      "TOYOTA",
+      13576,
+      12106
+    ],
+    [
+      "SUZUKI AUTO",
+      6385,
+      6004
+    ],
+    [
+      "VOLKSWAGEN GROUP SA",
+      6044,
+      6321
+    ],
+    [
+      "FORD MOTOR COMPANY",
+      3095,
+      3071
+    ],
+    [
+      "HYUNDAI AUTOMOTIVE SOUTH AFRICA",
+      3051,
+      2940
+    ]
+  ],
+  "2025-12": [
+    [
+      "TOYOTA",
+      12933,
+      11422
+    ],
+    [
+      "VOLKSWAGEN GROUP SA",
+      5014,
+      4832
+    ],
+    [
+      "SUZUKI AUTO",
+      4961,
+      4514
+    ],
+    [
+      "HYUNDAI AUTOMOTIVE SOUTH AFRICA",
+      3068,
+      2826
+    ],
+    [
+      "FORD MOTOR COMPANY",
+      2987,
+      2607
+    ]
+  ],
+  "2026-01": [
+    [
+      "TOYOTA",
+      11786,
+      12152
+    ],
+    [
+      "SUZUKI AUTO",
+      6410,
+      6399
+    ],
+    [
+      "VOLKSWAGEN GROUP SA",
+      4774,
+      5676
+    ],
+    [
+      "HYUNDAI AUTOMOTIVE SOUTH AFRICA",
+      3048,
+      2760
+    ],
+    [
+      "FORD MOTOR COMPANY",
+      2678,
+      2467
+    ]
+  ],
+  "2026-02": [
+    [
+      "TOYOTA",
+      12272,
+      11743
+    ],
+    [
+      "SUZUKI AUTO",
+      6562,
+      6044
+    ],
+    [
+      "VOLKSWAGEN GROUP SA",
+      4895,
+      5249
+    ],
+    [
+      "HYUNDAI AUTOMOTIVE SOUTH AFRICA",
+      3136,
+      3074
+    ],
+    [
+      "FORD MOTOR COMPANY",
+      2928,
+      2900
+    ]
+  ],
+  "2026-03": [
+    [
+      "TOYOTA",
+      13323,
+      11660
+    ],
+    [
+      "VOLKSWAGEN GROUP SA",
+      5574,
+      4913
+    ],
+    [
+      "SUZUKI AUTO",
+      5047,
+      5284
+    ],
+    [
+      "ISUZU MOTORS SOUTH AFRICA",
+      3513,
+      2759
+    ],
+    [
+      "HYUNDAI AUTOMOTIVE SOUTH AFRICA",
+      3258,
+      3103
+    ]
+  ],
+  "2026-04": [
+    [
+      "TOYOTA",
+      10188,
+      10363
+    ],
+    [
+      "SUZUKI AUTO",
+      5363,
+      5977
+    ],
+    [
+      "VOLKSWAGEN GROUP SA",
+      4814,
+      3973
+    ],
+    [
+      "HYUNDAI AUTOMOTIVE SOUTH AFRICA",
+      2857,
+      3007
+    ],
+    [
+      "FORD MOTOR COMPANY",
+      2702,
+      2398
+    ]
+  ],
+  "2026-05": [
+    [
+      "TOYOTA",
+      10667,
+      10330
+    ],
+    [
+      "SUZUKI AUTO",
+      5546,
+      5536
+    ],
+    [
+      "VOLKSWAGEN GROUP SA",
+      5295,
+      4582
+    ],
+    [
+      "HYUNDAI AUTOMOTIVE SOUTH AFRICA",
+      3054,
+      3251
+    ],
+    [
+      "FORD MOTOR COMPANY",
+      2932,
+      2932
+    ]
+  ],
+  "2026-06": [
+    [
+      "TOYOTA",
+      12417,
+      11690
+    ],
+    [
+      "SUZUKI AUTO",
+      5689,
+      5221
+    ],
+    [
+      "VOLKSWAGEN GROUP SA",
+      5613,
+      4973
+    ],
+    [
+      "HYUNDAI AUTOMOTIVE SOUTH AFRICA",
+      2986,
+      2905
+    ],
+    [
+      "FORD MOTOR COMPANY",
+      2961,
+      3058
+    ]
+  ],
+  "2026-07": [
+    [
+      "TOYOTA",
+      14142,
+      12694
+    ],
+    [
+      "SUZUKI AUTO",
+      5994,
+      6257
+    ],
+    [
+      "VOLKSWAGEN GROUP SA",
+      5799,
+      5738
+    ],
+    [
+      "HYUNDAI AUTOMOTIVE SOUTH AFRICA",
+      3058,
+      3161
+    ],
+    [
+      "FORD MOTOR COMPANY",
+      2927,
+      2877
+    ]
+  ],
+  "2026-08": [
+    [
+      "TOYOTA",
+      13814,
+      13276
+    ],
+    [
+      "SUZUKI AUTO",
+      6505,
+      6534
+    ],
+    [
+      "VOLKSWAGEN GROUP SA",
+      5668,
+      5521
+    ],
+    [
+      "FORD MOTOR COMPANY",
+      3202,
+      2968
+    ],
+    [
+      "HYUNDAI AUTOMOTIVE SOUTH AFRICA",
+      3034,
+      3007
+    ]
+  ],
+  "2026-09": [
+    [
+      "TOYOTA",
+      15366,
+      14146
+    ],
+    [
+      "SUZUKI AUTO",
+      6668,
+      6072
+    ],
+    [
+      "VOLKSWAGEN GROUP SA",
+      5968,
+      5763
+    ],
+    [
+      "FORD MOTOR COMPANY",
+      3190,
+      3093
+    ],
+    [
+      "HYUNDAI AUTOMOTIVE SOUTH AFRICA",
+      3057,
+      3005
+    ]
+  ],
+  "2026-10": [
+    [
+      "TOYOTA",
+      14495,
+      13559
+    ],
+    [
+      "SUZUKI AUTO",
+      7292,
+      6890
+    ],
+    [
+      "VOLKSWAGEN GROUP SA",
+      6515,
+      6221
+    ],
+    [
+      "FORD MOTOR COMPANY",
+      3353,
+      2946
+    ],
+    [
+      "HYUNDAI AUTOMOTIVE SOUTH AFRICA",
+      3207,
+      3017
+    ]
+  ],
+  "2026-11": [
+    [
+      "TOYOTA",
+      12623,
+      13576
+    ],
+    [
+      "SUZUKI AUTO",
+      7037,
+      6385
+    ],
+    [
+      "VOLKSWAGEN GROUP SA",
+      5381,
+      6044
+    ],
+    [
+      "FORD MOTOR COMPANY",
+      3354,
+      3095
+    ],
+    [
+      "HYUNDAI AUTOMOTIVE SOUTH AFRICA",
+      3013,
+      3051
+    ]
+  ]
+}
