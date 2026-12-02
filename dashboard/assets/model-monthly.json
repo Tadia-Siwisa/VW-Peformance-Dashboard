@@ -1,0 +1,485 @@
+{
+  "models": [
+    "Polo Vivo",
+    "Polo",
+    "T-Cross",
+    "Amarok"
+  ],
+  "rows": [
+    {
+      "year": 2024,
+      "month": 1,
+      "values": [
+        2034,
+        1079,
+        502,
+        222
+      ],
+      "sources": [
+        "https://iol.co.za/motoring/industry-news/2024-02-02-2024-vehicle-market-off-to-a-slow-start-these-were-the-50-top-sellers-in-january/"
+      ]
+    },
+    {
+      "year": 2024,
+      "month": 2,
+      "values": [
+        1861,
+        988,
+        530,
+        324
+      ],
+      "sources": [
+        "https://www.citizen.co.za/motoring/february-2024-south-africa-new-vehicle-sales/"
+      ]
+    },
+    {
+      "year": 2024,
+      "month": 3,
+      "values": [
+        1933,
+        959,
+        466,
+        421
+      ],
+      "sources": [
+        "https://topauto.co.za/news/101793/best-selling-cars-in-south-africa-finally-revealed/",
+        "https://www.cars.co.za/motoring-news/10-best-selling-bakkies-in-South-Africa-March-2024/216254/",
+        "https://www.cars.co.za/motoring-news/SAs-15-best-selling-cars-and-crossovers-in-H1-2024/235029/"
+      ],
+      "note": "March T-Cross is derived from the first-half total less the other five reported months."
+    },
+    {
+      "year": 2024,
+      "month": 4,
+      "values": [
+        1766,
+        822,
+        439,
+        376
+      ],
+      "sources": [
+        "https://www.citizen.co.za/motoring/new-vehicle-sales-south-africa-april-2024/"
+      ]
+    },
+    {
+      "year": 2024,
+      "month": 5,
+      "values": [
+        1817,
+        888,
+        451,
+        325
+      ],
+      "sources": [
+        "https://www.citizen.co.za/motoring/may-new-vehicle-sales-south-africa/"
+      ]
+    },
+    {
+      "year": 2024,
+      "month": 6,
+      "values": [
+        2325,
+        902,
+        349,
+        334
+      ],
+      "sources": [
+        "https://iol.co.za/motoring/industry-news/2024-07-02-june-vehicle-sales-wrap-and-top-50-cabinet-delay-slows-sales-polo-vivo-and-prado-soar/"
+      ]
+    },
+    {
+      "year": 2024,
+      "month": 7,
+      "values": [
+        2591,
+        1211,
+        322,
+        334
+      ],
+      "sources": [
+        "https://www.citizen.co.za/motoring/july-2024-new-vehicle-sales-south-africa/"
+      ]
+    },
+    {
+      "year": 2024,
+      "month": 8,
+      "values": [
+        1937,
+        1149,
+        277,
+        346
+      ],
+      "sources": [
+        "https://www.businessday.co.za/bd/life/motoring/2024-09-03-hilux-and-ranger-rule-new-vehicle-sales-in-august/",
+        "https://persfin.co.za/motoring/industry-news/2024-09-03-sa-vehicle-sales-hit-speed-bump-in-august-but-budget-cars-soaring/"
+      ]
+    },
+    {
+      "year": 2024,
+      "month": 9,
+      "values": [
+        2407,
+        948,
+        409,
+        325
+      ],
+      "sources": [
+        "https://iol.co.za/motoring/industry-news/2024-10-02-these-were-the-50-best-selling-vehicles-in-south-africa-in-september-2024/"
+      ]
+    },
+    {
+      "year": 2024,
+      "month": 10,
+      "values": [
+        2297,
+        1425,
+        437,
+        298
+      ],
+      "sources": [
+        "https://www.citizen.co.za/motoring/october-2024-south-africa-new-vehicle-sales/"
+      ]
+    },
+    {
+      "year": 2024,
+      "month": 11,
+      "values": [
+        2999,
+        1003,
+        479,
+        337
+      ],
+      "sources": [
+        "https://www.citizen.co.za/motoring/new-vehicle-sales-south-africa-november-2024/"
+      ]
+    },
+    {
+      "year": 2024,
+      "month": 12,
+      "values": [
+        1946,
+        879,
+        358,
+        315
+      ],
+      "sources": [
+        "https://www.citizen.co.za/motoring/december-2024-new-vehicle-sales-south-africa/"
+      ]
+    },
+    {
+      "year": 2025,
+      "month": 1,
+      "values": [
+        2549,
+        754,
+        555,
+        233
+      ],
+      "sources": [
+        "https://businessreport.co.za/motoring/industry-news/2025-02-05-suzuki-swift-topples-hilux-polo-vivo-in-january-vehicle-sales-surge/",
+        "https://www.cars.co.za/motoring-news/Triton-inches-forward-SAs-best-selling-bakkies-in-January-2025/270486/"
+      ]
+    },
+    {
+      "year": 2025,
+      "month": 2,
+      "values": [
+        2187,
+        832,
+        462,
+        290
+      ],
+      "sources": [
+        "https://www.citizen.co.za/motoring/south-africa-new-vehicle-sales-february-2025/"
+      ]
+    },
+    {
+      "year": 2025,
+      "month": 3,
+      "values": [
+        1703,
+        932,
+        468,
+        275
+      ],
+      "sources": [
+        "https://businessreport.co.za/motoring/industry-news/2025-04-02-best-vehicle-sales-month-in-two-years-these-were-the-50-top-sellers-in-march-2025/"
+      ]
+    },
+    {
+      "year": 2025,
+      "month": 4,
+      "values": [
+        1366,
+        768,
+        362,
+        254
+      ],
+      "sources": [
+        "https://thepost.co.za/motoring/industry-news/2025-05-05-suzuki-swift-leads-sa-car-market-again-in-april-as-buyers-shift-to-more-affordable-models/"
+      ]
+    },
+    {
+      "year": 2025,
+      "month": 5,
+      "values": [
+        1543,
+        767,
+        686,
+        282
+      ],
+      "sources": [
+        "https://www.citizen.co.za/motoring/new-vehicle-sales-south-africa-may-2024/"
+      ]
+    },
+    {
+      "year": 2025,
+      "month": 6,
+      "values": [
+        1962,
+        756,
+        588,
+        354
+      ],
+      "sources": [
+        "https://www.citizen.co.za/motoring/new-vehicle-sales-south-africa-june-2025/"
+      ]
+    },
+    {
+      "year": 2025,
+      "month": 7,
+      "values": [
+        2409,
+        758,
+        702,
+        381
+      ],
+      "sources": [
+        "https://www.citizen.co.za/motoring/south-africa-best-selling-vehicles-july/"
+      ]
+    },
+    {
+      "year": 2025,
+      "month": 8,
+      "values": [
+        2314,
+        763,
+        602,
+        359
+      ],
+      "sources": [
+        "https://www.citizen.co.za/motoring/august-new-vehicle-sales-south-africa/"
+      ]
+    },
+    {
+      "year": 2025,
+      "month": 9,
+      "values": [
+        2470,
+        789,
+        606,
+        392
+      ],
+      "sources": [
+        "https://www.citizen.co.za/motoring/south-africa-september-2025-new-vehicle-sales/"
+      ]
+    },
+    {
+      "year": 2025,
+      "month": 10,
+      "values": [
+        2678,
+        813,
+        572,
+        481
+      ],
+      "sources": [
+        "https://www.citizen.co.za/motoring/south-africa-new-vehicle-sales-october-2025/"
+      ],
+      "amarokYtd": 3291
+    },
+    {
+      "year": 2025,
+      "month": 11,
+      "values": [
+        2862,
+        720,
+        568,
+        401
+      ],
+      "sources": [
+        "https://sundaytribune.co.za/motoring/industry-news/2025-12-03-chery-tiggo-4-outsells-corolla-cross-five-interesting-facts-about-novembers-vehicle-sales/",
+        "https://www.cars.co.za/motoring-news/p-series-hits-4-year-high-sas-best-selling-bakkies-in-november-2025/330042/"
+      ],
+      "amarokYtd": 3692
+    },
+    {
+      "year": 2025,
+      "month": 12,
+      "values": [
+        2024,
+        738,
+        363,
+        598
+      ],
+      "sources": [
+        "https://www.citizen.co.za/motoring/south-africa-new-vehicle-sales-december-2025/"
+      ],
+      "amarokYtd": 4290
+    },
+    {
+      "year": 2026,
+      "month": 1,
+      "values": [
+        2060,
+        738,
+        540,
+        321
+      ],
+      "sources": [
+        "https://www.citizen.co.za/motoring/january-2026-new-vehicle-sales-figures/",
+        "https://www.carmag.co.za/news/industry-news/top-10-best-selling-passenger-cars-in-sa-january-2026/"
+      ]
+    },
+    {
+      "year": 2026,
+      "month": 2,
+      "values": [
+        2004,
+        778,
+        332,
+        401
+      ],
+      "sources": [
+        "https://www.citizen.co.za/motoring/february-2026-new-vehicle-sales-figures",
+        "https://www.autotrader.co.za/cars/news-and-advice/automotive-news/sas-10-best-selling-cars-in-february-2026/16843"
+      ]
+    },
+    {
+      "year": 2026,
+      "month": 3,
+      "values": [
+        2229,
+        837,
+        453,
+        466
+      ],
+      "sources": [
+        "https://www.citizen.co.za/motoring/march-2026-new-vehicle-sales-figures/",
+        "https://www.carmag.co.za/news/industry-news/top-10-best-selling-passenger-cars-in-sa-march-2026/"
+      ]
+    },
+    {
+      "year": 2026,
+      "month": 4,
+      "values": [
+        1847,
+        817,
+        477,
+        399
+      ],
+      "sources": [
+        "https://www.citizen.co.za/motoring/april-2026-new-vehicle-sales-figures/",
+        "https://www.autotrader.co.za/cars/news-and-advice/automotive-news/tiggo-4-outsells-vivo-as-april-2026-vehicle-sales-signal-a-shift/17050"
+      ]
+    },
+    {
+      "year": 2026,
+      "month": 5,
+      "values": [
+        2335,
+        713,
+        541,
+        417
+      ],
+      "sources": [
+        "https://www.citizen.co.za/motoring/may-2026-new-vehicle-sales-figures/",
+        "https://www.cars.co.za/motoring-news/grand-i10-on-the-podium-sas-best-selling-passenger-cars-in-may-2026/346989/"
+      ]
+    },
+    {
+      "year": 2026,
+      "month": 6,
+      "values": [
+        2371,
+        864,
+        619,
+        497
+      ],
+      "sources": [
+        "https://www.citizen.co.za/motoring/june-2026-new-vehicle-sales-figures/",
+        "https://www.autotrader.co.za/cars/news-and-advice/automotive-news/south-africas-best-selling-vehicles-june-2026-market-analysis/17361"
+      ]
+    },
+    {
+      "year": 2026,
+      "month": 7,
+      "values": [
+        2503,
+        756,
+        693,
+        352
+      ],
+      "sources": [
+        "https://www.citizen.co.za/motoring/july-2026-new-vehicle-sales-figures/",
+        "https://www.cars.co.za/motoring-news/swift-back-on-podium-sas-best-selling-passenger-cars-in-july-2026/353758/"
+      ]
+    },
+    {
+      "year": 2026,
+      "month": 8,
+      "values": [
+        2351,
+        837,
+        581,
+        351
+      ],
+      "sources": [
+        "https://www.citizen.co.za/motoring/august-2026-new-vehicle-sales-figures/",
+        "https://www.carmag.co.za/news/industry-news/top-10-best-selling-passenger-cars-in-south-africa-august-2026/"
+      ]
+    },
+    {
+      "year": 2026,
+      "month": 9,
+      "values": [
+        2534,
+        1005,
+        596,
+        430
+      ],
+      "sources": [
+        "https://www.citizen.co.za/motoring/september-2026-new-vehicle-sales-figures/",
+        "https://www.carmag.co.za/news/industry-news/top-10-best-selling-passenger-cars-in-south-africa-in-september-2026/"
+      ]
+    },
+    {
+      "year": 2026,
+      "month": 10,
+      "values": [
+        2580,
+        991,
+        739,
+        459
+      ],
+      "sources": [
+        "https://www.citizen.co.za/motoring/october-2026-new-vehicle-sales-figures/",
+        "https://www.carmag.co.za/news/industry-news/top-10-best-selling-passenger-cars-south-africa-october-2026/"
+      ]
+    },
+    {
+      "year": 2026,
+      "month": 11,
+      "values": [
+        2072,
+        752,
+        514,
+        456
+      ],
+      "sources": [
+        "https://www.businessday.co.za/motoring/2026-12-02-sa-car-sales-hit-decade-long-high-as-novembers-best-sellers-revealed/",
+        "https://www.autotrader.co.za/cars/news-and-advice/automotive-news/november-2026-best-sellers-passenger-cars-and-bakkies-in-sa/18081"
+      ]
+    }
+  ]
+}
